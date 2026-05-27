@@ -1,6 +1,8 @@
 # IT Vocabulary
 
-A static flashcard and quiz app for learning IT English vocabulary 
+A static flashcard and quiz app for learning IT English vocabulary
+
+> YouTube: [Tiếng Anh Và Lập Trình](https://www.youtube.com/@tienganhvalaptrinh)
 
 ## Features
 
