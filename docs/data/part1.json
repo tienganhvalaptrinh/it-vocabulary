@@ -1,0 +1,505 @@
+{
+  "part": 1,
+  "words": [
+    {
+      "order": 1,
+      "word": "instruct",
+      "ipa": "/ɪnˈstrʌkt/",
+      "partOfSpeech": "verb",
+      "meaning": "to give directions or teach someone how to do something",
+      "vietnameseMeaning": "hướng dẫn, chỉ dẫn",
+      "example": "The setup guide instructs developers to configure Redis before starting the server.",
+      "exampleTranslation": "Tài liệu cài đặt hướng dẫn lập trình viên cấu hình Redis trước khi khởi động server."
+    },
+    {
+      "order": 2,
+      "word": "instruction",
+      "ipa": "/ɪnˈstrʌkʃən/",
+      "partOfSpeech": "noun",
+      "meaning": "a detailed direction or explanation about how to do something",
+      "vietnameseMeaning": "hướng dẫn, chỉ thị",
+      "example": "Please follow the installation instructions in the official documentation.",
+      "exampleTranslation": "Vui lòng làm theo hướng dẫn cài đặt trong tài liệu chính thức."
+    },
+    {
+      "order": 3,
+      "word": "construct",
+      "ipa": "/kənˈstrʌkt/",
+      "partOfSpeech": "verb",
+      "meaning": "to build or create something",
+      "vietnameseMeaning": "xây dựng, tạo nên",
+      "example": "Engineers construct scalable systems to handle millions of requests.",
+      "exampleTranslation": "Các kỹ sư xây dựng hệ thống có khả năng mở rộng để xử lý hàng triệu request."
+    },
+    {
+      "order": 4,
+      "word": "reconstruct",
+      "ipa": "/ˌriːkənˈstrʌkt/",
+      "partOfSpeech": "verb",
+      "meaning": "to build something again after it was damaged, removed, or changed",
+      "vietnameseMeaning": "xây dựng lại, tái tạo",
+      "example": "The backend team had to reconstruct the database after the system failure.",
+      "exampleTranslation": "Đội backend phải xây dựng lại cơ sở dữ liệu sau sự cố hệ thống."
+    },
+    {
+      "order": 5,
+      "word": "destruct",
+      "ipa": "/dɪˈstrʌkt/",
+      "partOfSpeech": "verb",
+      "meaning": "to destroy or break something completely",
+      "vietnameseMeaning": "phá hủy",
+      "example": "Incorrect memory handling can destruct important application data.",
+      "exampleTranslation": "Xử lý bộ nhớ sai có thể phá hủy dữ liệu quan trọng của ứng dụng."
+    },
+    {
+      "order": 6,
+      "word": "obstruct",
+      "ipa": "/əbˈstrʌkt/",
+      "partOfSpeech": "verb",
+      "meaning": "to block or prevent something from moving or progressing",
+      "vietnameseMeaning": "cản trở, ngăn chặn",
+      "example": "Large synchronous tasks can obstruct the performance of the server.",
+      "exampleTranslation": "Các tác vụ đồng bộ lớn có thể cản trở hiệu năng của server."
+    },
+    {
+      "order": 7,
+      "word": "instructor",
+      "ipa": "/ɪnˈstrʌktər/",
+      "partOfSpeech": "noun",
+      "meaning": "a person who teaches or trains others",
+      "vietnameseMeaning": "người hướng dẫn, giảng viên",
+      "example": "The cloud computing instructor explained how Kubernetes manages containers.",
+      "exampleTranslation": "Giảng viên điện toán đám mây đã giải thích cách Kubernetes quản lý containers."
+    },
+    {
+      "order": 8,
+      "word": "figure",
+      "ipa": "/ˈfɪɡjər/",
+      "partOfSpeech": "noun",
+      "meaning": "a number, shape, person, or important value in a context",
+      "vietnameseMeaning": "số liệu, hình dạng",
+      "example": "The report shows traffic figures from the production server.",
+      "exampleTranslation": "Báo cáo hiển thị số liệu lưu lượng từ production server."
+    },
+    {
+      "order": 9,
+      "word": "figure out",
+      "ipa": "/ˈfɪɡjər aʊt/",
+      "partOfSpeech": "phrase",
+      "meaning": "to understand, solve, or find an answer to something",
+      "vietnameseMeaning": "tìm ra, hiểu ra, giải quyết được",
+      "example": "The engineering team is trying to figure out why the API response is so slow.",
+      "exampleTranslation": "Đội kỹ sư đang cố tìm ra lý do vì sao phản hồi API lại chậm như vậy."
+    },
+    {
+      "order": 10,
+      "word": "configure",
+      "ipa": "/kənˈfɪɡjər/",
+      "partOfSpeech": "verb",
+      "meaning": "to set up or adjust a system, software, or device to work correctly",
+      "vietnameseMeaning": "cấu hình, thiết lập",
+      "example": "Developers need to configure the database connection before deploying the application.",
+      "exampleTranslation": "Lập trình viên cần cấu hình kết nối cơ sở dữ liệu trước khi triển khai ứng dụng."
+    },
+    {
+      "order": 11,
+      "word": "reconfigure",
+      "ipa": "/ˌriːkənˈfɪɡjər/",
+      "partOfSpeech": "verb",
+      "meaning": "to change the configuration or setup of a system again",
+      "vietnameseMeaning": "cấu hình lại, thiết lập lại",
+      "example": "The DevOps team reconfigured the load balancer after the infrastructure upgrade.",
+      "exampleTranslation": "Đội DevOps đã cấu hình lại load balancer sau khi nâng cấp hạ tầng."
+    },
+    {
+      "order": 12,
+      "word": "configuration",
+      "ipa": "/kənˌfɪɡjəˈreɪʃən/",
+      "partOfSpeech": "noun",
+      "meaning": "the arrangement or setup of software, hardware, or system settings",
+      "vietnameseMeaning": "cấu hình, thiết lập hệ thống",
+      "example": "The application failed because of an incorrect database configuration.",
+      "exampleTranslation": "Ứng dụng bị lỗi do cấu hình cơ sở dữ liệu không chính xác."
+    },
+    {
+      "order": 13,
+      "word": "execute",
+      "ipa": "/ˈeksɪkjuːt/",
+      "partOfSpeech": "verb",
+      "meaning": "to run, perform, or carry out a command, program, or task",
+      "vietnameseMeaning": "thực thi, chạy",
+      "example": "The server executes the SQL query and returns the result to the client.",
+      "exampleTranslation": "Server thực thi câu lệnh SQL và trả kết quả về cho client."
+    },
+    {
+      "order": 14,
+      "word": "execution",
+      "ipa": "/ˌeksɪˈkjuːʃən/",
+      "partOfSpeech": "noun",
+      "meaning": "the process of running or performing a command, program, or task",
+      "vietnameseMeaning": "sự thực thi, quá trình chạy",
+      "example": "The execution of the script failed due to insufficient permissions.",
+      "exampleTranslation": "Quá trình thực thi script bị lỗi do không đủ quyền truy cập."
+    },
+    {
+      "order": 15,
+      "word": "compose",
+      "ipa": "/kəmˈpəʊz/",
+      "partOfSpeech": "verb",
+      "meaning": "to create, build, or combine parts into a whole",
+      "vietnameseMeaning": "soạn, tạo thành",
+      "example": "Docker Compose helps developers compose multiple services into a single application stack.",
+      "exampleTranslation": "Docker Compose giúp lập trình viên kết hợp nhiều service thành một hệ thống ứng dụng duy nhất."
+    },
+    {
+      "order": 16,
+      "word": "composition",
+      "ipa": "/ˌkɒmpəˈzɪʃən/",
+      "partOfSpeech": "noun",
+      "meaning": "the combination or structure of parts forming a whole",
+      "vietnameseMeaning": "sự kết hợp, cấu trúc thành phần",
+      "example": "React encourages component composition to build reusable user interfaces.",
+      "exampleTranslation": "React khuyến khích việc kết hợp các component để xây dựng giao diện có thể tái sử dụng."
+    },
+    {
+      "order": 17,
+      "word": "require",
+      "ipa": "/rɪˈkwaɪər/",
+      "partOfSpeech": "verb",
+      "meaning": "to need something as necessary",
+      "vietnameseMeaning": "yêu cầu, cần",
+      "example": "This API requires authentication before accessing protected resources.",
+      "exampleTranslation": "API này yêu cầu xác thực trước khi truy cập các tài nguyên được bảo vệ."
+    },
+    {
+      "order": 18,
+      "word": "requirement",
+      "ipa": "/rɪˈkwaɪəmənt/",
+      "partOfSpeech": "noun",
+      "meaning": "something that is needed or must be satisfied",
+      "vietnameseMeaning": "yêu cầu, điều kiện cần",
+      "example": "Security requirements must be reviewed before deploying the application.",
+      "exampleTranslation": "Các yêu cầu bảo mật phải được xem xét trước khi triển khai ứng dụng."
+    },
+    {
+      "order": 19,
+      "word": "equivalent",
+      "ipa": "/ɪˈkwɪvələnt/",
+      "partOfSpeech": "adjective",
+      "meaning": "equal or having the same function, value, or meaning",
+      "vietnameseMeaning": "tương đương",
+      "example": "This Linux command is equivalent to the Windows PowerShell command.",
+      "exampleTranslation": "Lệnh Linux này tương đương với lệnh trong Windows PowerShell."
+    },
+    {
+      "order": 20,
+      "word": "demonstrate",
+      "ipa": "/ˈdemənstreɪt/",
+      "partOfSpeech": "verb",
+      "meaning": "to show clearly how something works or prove something with examples",
+      "vietnameseMeaning": "minh họa, chứng minh, trình bày",
+      "example": "The engineer demonstrated how the caching system improves API performance.",
+      "exampleTranslation": "Kỹ sư đã minh họa cách hệ thống cache cải thiện hiệu năng API."
+    },
+    {
+      "order": 21,
+      "word": "grade",
+      "ipa": "/ɡreɪd/",
+      "partOfSpeech": "noun",
+      "meaning": "a level, score, quality, or classification",
+      "vietnameseMeaning": "cấp độ, điểm số, mức chất lượng",
+      "example": "Enterprise-grade security is required for financial applications.",
+      "exampleTranslation": "Bảo mật cấp doanh nghiệp là yêu cầu bắt buộc đối với các ứng dụng tài chính."
+    },
+    {
+      "order": 22,
+      "word": "graduate",
+      "ipa": "/ˈɡrædʒueɪt/",
+      "partOfSpeech": "verb",
+      "meaning": "to complete a course of study or training successfully",
+      "vietnameseMeaning": "tốt nghiệp, hoàn thành chương trình học",
+      "example": "Many software engineers graduate with strong knowledge of algorithms and system design.",
+      "exampleTranslation": "Nhiều kỹ sư phần mềm tốt nghiệp với kiến thức vững về thuật toán và thiết kế hệ thống."
+    },
+    {
+      "order": 23,
+      "word": "gradual",
+      "ipa": "/ˈɡrædʒuəl/",
+      "partOfSpeech": "adjective",
+      "meaning": "happening slowly over time, not suddenly",
+      "vietnameseMeaning": "dần dần, từ từ",
+      "example": "The team performed a gradual rollout of the new microservice architecture.",
+      "exampleTranslation": "Đội ngũ đã triển khai dần dần kiến trúc microservice mới."
+    },
+    {
+      "order": 24,
+      "word": "continue",
+      "ipa": "/kənˈtɪnjuː/",
+      "partOfSpeech": "verb",
+      "meaning": "to keep doing something without stopping",
+      "vietnameseMeaning": "tiếp tục",
+      "example": "The server continues processing requests even during the deployment.",
+      "exampleTranslation": "Server vẫn tiếp tục xử lý các request ngay cả trong quá trình triển khai."
+    },
+    {
+      "order": 25,
+      "word": "continuation",
+      "ipa": "/kənˌtɪnjuˈeɪʃən/",
+      "partOfSpeech": "noun",
+      "meaning": "the act or process of continuing something",
+      "vietnameseMeaning": "sự tiếp tục",
+      "example": "The migration script supports continuation after an unexpected server restart.",
+      "exampleTranslation": "Script migration hỗ trợ tiếp tục sau khi server khởi động lại ngoài ý muốn."
+    },
+    {
+      "order": 26,
+      "word": "continuous",
+      "ipa": "/kənˈtɪnjuəs/",
+      "partOfSpeech": "adjective",
+      "meaning": "happening repeatedly without stopping or interruption",
+      "vietnameseMeaning": "liên tục",
+      "example": "Continuous integration helps teams detect bugs earlier in the development process.",
+      "exampleTranslation": "Tích hợp liên tục giúp các nhóm phát hiện lỗi sớm hơn trong quá trình phát triển phần mềm."
+    },
+    {
+      "order": 27,
+      "word": "continuity",
+      "ipa": "/ˌkɒntɪˈnjuːəti/",
+      "partOfSpeech": "noun",
+      "meaning": "the state of continuing without interruption",
+      "vietnameseMeaning": "tính liên tục, sự liên tục",
+      "example": "The backup system ensures business continuity during server failures.",
+      "exampleTranslation": "Hệ thống sao lưu đảm bảo tính liên tục của hoạt động kinh doanh trong lúc server gặp sự cố."
+    },
+    {
+      "order": 28,
+      "word": "identical",
+      "ipa": "/aɪˈdentɪkəl/",
+      "partOfSpeech": "adjective",
+      "meaning": "exactly the same in every detail",
+      "vietnameseMeaning": "giống hệt, y hệt",
+      "example": "The staging environment should be identical to the production environment.",
+      "exampleTranslation": "Môi trường staging nên giống hệt môi trường production."
+    },
+    {
+      "order": 29,
+      "word": "identify",
+      "ipa": "/aɪˈdentɪfaɪ/",
+      "partOfSpeech": "verb",
+      "meaning": "to recognize, detect, or determine what something is",
+      "vietnameseMeaning": "xác định, nhận diện",
+      "example": "The monitoring system identifies unusual traffic patterns automatically.",
+      "exampleTranslation": "Hệ thống giám sát tự động xác định các mẫu lưu lượng bất thường."
+    },
+    {
+      "order": 30,
+      "word": "identifier",
+      "ipa": "/aɪˈdentɪfaɪər/",
+      "partOfSpeech": "noun",
+      "meaning": "a name, symbol, or value used to identify something",
+      "vietnameseMeaning": "định danh, mã định danh",
+      "example": "Each database record has a unique identifier.",
+      "exampleTranslation": "Mỗi bản ghi trong cơ sở dữ liệu đều có một mã định danh duy nhất."
+    },
+    {
+      "order": 31,
+      "word": "identification",
+      "ipa": "/aɪˌdentɪfɪˈkeɪʃən/",
+      "partOfSpeech": "noun",
+      "meaning": "the process of recognizing or determining something",
+      "vietnameseMeaning": "sự xác định, sự nhận diện",
+      "example": "User identification is required before accessing the admin dashboard.",
+      "exampleTranslation": "Việc xác định người dùng là bắt buộc trước khi truy cập trang quản trị."
+    },
+    {
+      "order": 32,
+      "word": "identity",
+      "ipa": "/aɪˈdentəti/",
+      "partOfSpeech": "noun",
+      "meaning": "the information or characteristics that define who or what something is",
+      "vietnameseMeaning": "danh tính, định danh, nhận dạng",
+      "example": "The authentication service verifies the user's identity before granting access.",
+      "exampleTranslation": "Dịch vụ xác thực kiểm tra danh tính người dùng trước khi cấp quyền truy cập."
+    },
+    {
+      "order": 33,
+      "word": "terminate",
+      "ipa": "/ˈtɜːrmɪneɪt/",
+      "partOfSpeech": "verb",
+      "meaning": "to stop, end, or close something completely",
+      "vietnameseMeaning": "chấm dứt, kết thúc, đóng",
+      "example": "The system automatically terminates inactive user sessions after 30 minutes.",
+      "exampleTranslation": "Hệ thống tự động chấm dứt các phiên người dùng không hoạt động sau 30 phút."
+    },
+    {
+      "order": 34,
+      "word": "termination",
+      "ipa": "/ˌtɜːrmɪˈneɪʃən/",
+      "partOfSpeech": "noun",
+      "meaning": "the act or process of ending or stopping something",
+      "vietnameseMeaning": "sự chấm dứt, sự kết thúc",
+      "example": "Unexpected process termination may cause data corruption.",
+      "exampleTranslation": "Việc tiến trình bị chấm dứt ngoài ý muốn có thể gây hỏng dữ liệu."
+    },
+    {
+      "order": 35,
+      "word": "determine",
+      "ipa": "/dɪˈtɜːrmɪn/",
+      "partOfSpeech": "verb",
+      "meaning": "to find out, decide, or establish something exactly",
+      "vietnameseMeaning": "xác định, quyết định",
+      "example": "The system determines the user's permissions based on their role.",
+      "exampleTranslation": "Hệ thống xác định quyền của người dùng dựa trên vai trò của họ."
+    },
+    {
+      "order": 36,
+      "word": "manage",
+      "ipa": "/ˈmænɪdʒ/",
+      "partOfSpeech": "verb",
+      "meaning": "to control, organize, or handle something efficiently",
+      "vietnameseMeaning": "quản lý, điều hành",
+      "example": "Kubernetes helps teams manage containerized applications at scale.",
+      "exampleTranslation": "Kubernetes giúp các nhóm quản lý ứng dụng container ở quy mô lớn."
+    },
+    {
+      "order": 37,
+      "word": "management",
+      "ipa": "/ˈmænɪdʒmənt/",
+      "partOfSpeech": "noun",
+      "meaning": "the process of controlling, organizing, or handling something",
+      "vietnameseMeaning": "sự quản lý, việc quản lý",
+      "example": "Proper memory management is critical for high-performance applications.",
+      "exampleTranslation": "Việc quản lý bộ nhớ đúng cách là yếu tố quan trọng đối với các ứng dụng hiệu năng cao."
+    },
+    {
+      "order": 38,
+      "word": "relate",
+      "ipa": "/rɪˈleɪt/",
+      "partOfSpeech": "verb",
+      "meaning": "to connect or show a relationship between things",
+      "vietnameseMeaning": "liên quan, liên hệ",
+      "example": "This issue may relate to the recent database migration.",
+      "exampleTranslation": "Vấn đề này có thể liên quan đến lần migration cơ sở dữ liệu gần đây."
+    },
+    {
+      "order": 39,
+      "word": "relation",
+      "ipa": "/rɪˈleɪʃən/",
+      "partOfSpeech": "noun",
+      "meaning": "a connection or association between things",
+      "vietnameseMeaning": "mối quan hệ, sự liên quan",
+      "example": "There is a strong relation between cache usage and application performance.",
+      "exampleTranslation": "Có mối liên hệ chặt chẽ giữa việc sử dụng cache và hiệu năng ứng dụng."
+    },
+    {
+      "order": 40,
+      "word": "relationship",
+      "ipa": "/rɪˈleɪʃənʃɪp/",
+      "partOfSpeech": "noun",
+      "meaning": "the way two or more things are connected or associated",
+      "vietnameseMeaning": "mối quan hệ, sự liên kết",
+      "example": "The ERD diagram shows the relationship between users and orders.",
+      "exampleTranslation": "Sơ đồ ERD hiển thị mối quan hệ giữa users và orders."
+    },
+    {
+      "order": 41,
+      "word": "relational",
+      "ipa": "/rɪˈleɪʃənəl/",
+      "partOfSpeech": "adjective",
+      "meaning": "related to connections or relationships between data or entities",
+      "vietnameseMeaning": "thuộc quan hệ, mang tính quan hệ",
+      "example": "PostgreSQL is a popular relational database management system.",
+      "exampleTranslation": "PostgreSQL là một hệ quản trị cơ sở dữ liệu quan hệ phổ biến."
+    },
+    {
+      "order": 42,
+      "word": "relative",
+      "ipa": "/ˈrelətɪv/",
+      "partOfSpeech": "adjective",
+      "meaning": "considered in relation to something else, not absolute",
+      "vietnameseMeaning": "tương đối, có liên quan",
+      "example": "The monitoring system calculates relative CPU usage across all containers.",
+      "exampleTranslation": "Hệ thống giám sát tính toán mức sử dụng CPU tương đối giữa các container."
+    },
+    {
+      "order": 43,
+      "word": "related",
+      "ipa": "/rɪˈleɪtɪd/",
+      "partOfSpeech": "adjective",
+      "meaning": "connected or associated with something else",
+      "vietnameseMeaning": "có liên quan",
+      "example": "The error may be related to an incorrect API configuration.",
+      "exampleTranslation": "Lỗi có thể liên quan đến cấu hình API không chính xác."
+    },
+    {
+      "order": 44,
+      "word": "database",
+      "ipa": "/ˈdeɪtəbeɪs/",
+      "partOfSpeech": "noun",
+      "meaning": "an organized collection of data stored and accessed electronically",
+      "vietnameseMeaning": "cơ sở dữ liệu",
+      "example": "The application stores user information in a PostgreSQL database.",
+      "exampleTranslation": "Ứng dụng lưu trữ thông tin người dùng trong cơ sở dữ liệu PostgreSQL."
+    },
+    {
+      "order": 45,
+      "word": "ideal",
+      "ipa": "/aɪˈdiːəl/",
+      "partOfSpeech": "adjective",
+      "meaning": "perfect or most suitable for a particular purpose",
+      "vietnameseMeaning": "lý tưởng, phù hợp nhất",
+      "example": "Redis is ideal for caching frequently accessed data.",
+      "exampleTranslation": "Redis rất lý tưởng để cache dữ liệu được truy cập thường xuyên."
+    },
+    {
+      "order": 46,
+      "word": "idealize",
+      "ipa": "/aɪˈdiːəlaɪz/",
+      "partOfSpeech": "verb",
+      "meaning": "to consider or represent something as perfect or better than reality",
+      "vietnameseMeaning": "lý tưởng hóa",
+      "example": "New developers often idealize microservices without considering operational complexity.",
+      "exampleTranslation": ""
+    },
+    {
+      "order": 47,
+      "word": "reliable",
+      "ipa": "/rɪˈlaɪəbəl/",
+      "partOfSpeech": "adjective",
+      "meaning": "able to work correctly and consistently without failure",
+      "vietnameseMeaning": "đáng tin cậy, ổn định",
+      "example": "Kafka is a reliable messaging system for distributed applications.",
+      "exampleTranslation": "Kafka là một hệ thống nhắn tin đáng tin cậy cho các ứng dụng phân tán."
+    },
+    {
+      "order": 48,
+      "word": "reliability",
+      "ipa": "/rɪˌlaɪəˈbɪləti/",
+      "partOfSpeech": "noun",
+      "meaning": "the ability of a system or service to work correctly and consistently over time",
+      "vietnameseMeaning": "độ tin cậy, tính ổn định",
+      "example": "System reliability is critical for large-scale distributed applications.",
+      "exampleTranslation": "Độ tin cậy của hệ thống là yếu tố quan trọng đối với các ứng dụng phân tán quy mô lớn."
+    },
+    {
+      "order": 49,
+      "word": "reliance",
+      "ipa": "/rɪˈlaɪəns/",
+      "partOfSpeech": "noun",
+      "meaning": "dependence or trust in something or someone",
+      "vietnameseMeaning": "sự phụ thuộc, sự tin cậy",
+      "example": "Heavy reliance on a single server can become a scalability bottleneck.",
+      "exampleTranslation": "Việc phụ thuộc quá nhiều vào một server duy nhất có thể trở thành điểm nghẽn mở rộng hệ thống."
+    },
+    {
+      "order": 50,
+      "word": "rely",
+      "ipa": "/rɪˈlaɪ/",
+      "partOfSpeech": "verb",
+      "meaning": "to depend on or trust something or someone",
+      "vietnameseMeaning": "phụ thuộc vào, tin cậy vào",
+      "example": "Many cloud-native applications rely on distributed caching systems.",
+      "exampleTranslation": "Nhiều ứng dụng cloud-native phụ thuộc vào các hệ thống cache phân tán."
+    }
+  ]
+}

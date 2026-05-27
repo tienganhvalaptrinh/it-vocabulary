@@ -1,0 +1,9 @@
+{
+  "parts": [
+    {
+      "part": 1,
+      "file": "data/part1.json",
+      "count": 50
+    }
+  ]
+}

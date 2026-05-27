@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IT Vocabulary</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --primary: #6366f1;
+      --primary-dark: #4f46e5;
+      --primary-light: #ede9fe;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --error: #dc2626;
+      --error-bg: #fee2e2;
+      --radius: 14px;
+      --shadow: 0 4px 16px -2px rgba(0,0,0,0.10), 0 2px 6px -2px rgba(0,0,0,0.06);
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+    .header-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.3px;
+      flex: 1;
+      white-space: nowrap;
+    }
+    .logo span { color: var(--text); font-weight: 400; font-size: 0.85rem; margin-left: 4px; }
+
+    #partSelect {
+      padding: 6px 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.875rem;
+      cursor: pointer;
+      outline: none;
+    }
+    #partSelect:focus { border-color: var(--primary); }
+
+    .mode-toggle {
+      display: flex;
+      border: 1.5px solid var(--primary);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .mode-btn {
+      padding: 6px 16px;
+      border: none;
+      background: transparent;
+      color: var(--primary);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .mode-btn.active { background: var(--primary); color: #fff; }
+    .mode-btn:not(.active):hover { background: var(--primary-light); }
+
+    /* ── MAIN ── */
+    main {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    /* ── PROGRESS ── */
+    .progress-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .progress-track {
+      flex: 1;
+      height: 6px;
+      background: var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 99px;
+      transition: width 0.35s ease;
+    }
+    .progress-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      min-width: 52px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ── FLASHCARD ── */
+    .scene {
+      perspective: 1200px;
+      cursor: pointer;
+      user-select: none;
+      margin-bottom: 20px;
+    }
+    .card {
+      position: relative;
+      min-height: 300px;
+      transform-style: preserve-3d;
+      transition: transform 0.52s cubic-bezier(0.4, 0, 0.2, 1);
+      border-radius: var(--radius);
+    }
+    .card.flipped { transform: rotateY(180deg); }
+
+    .face {
+      position: absolute;
+      inset: 0;
+      min-height: 300px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      background: var(--surface);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .face-front {
+      align-items: center;
+      justify-content: center;
+      padding: 36px 28px 28px;
+      text-align: center;
+    }
+    .face-back {
+      transform: rotateY(180deg);
+      padding: 28px;
+      overflow-y: auto;
+    }
+
+    .card-word {
+      font-size: clamp(1.8rem, 5vw, 2.5rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+    .card-ipa {
+      font-size: 1rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-family: 'Courier New', monospace;
+    }
+    .card-pos {
+      display: inline-block;
+      padding: 3px 12px;
+      background: var(--primary-light);
+      color: var(--primary);
+      border-radius: 99px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .card-hint {
+      margin-top: 24px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      opacity: 0.7;
+    }
+
+    .back-meaning {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+    .back-vn {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 16px;
+    }
+    .back-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 4px 0 14px;
+    }
+    .back-example {
+      font-size: 0.875rem;
+      font-style: italic;
+      line-height: 1.65;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .back-translation {
+      font-size: 0.825rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .card-controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* ── BUTTONS ── */
+    .btn {
+      padding: 9px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s, background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:not(:disabled):hover { background: var(--primary-dark); }
+    .btn-outline {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+    }
+    .btn-outline:not(:disabled):hover { border-color: var(--primary); color: var(--primary); }
+    .btn-icon {
+      padding: 8px 12px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .btn-icon:hover { border-color: var(--primary); }
+    .btn-icon.on { background: var(--primary-light); border-color: var(--primary); }
+
+    /* ── QUIZ ── */
+    .quiz-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .score-pill {
+      background: var(--primary);
+      color: #fff;
+      padding: 4px 14px;
+      border-radius: 99px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .dir-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .dir-btn {
+      padding: 5px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .dir-btn.active { border-color: var(--primary); background: var(--primary-light); color: var(--primary); }
+
+    .quiz-q {
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1.5;
+      margin-bottom: 22px;
+    }
+    .q-word { color: var(--primary); }
+    .q-ipa { font-size: 0.85rem; font-weight: 400; color: var(--muted); font-family: 'Courier New', monospace; }
+
+    .options { display: grid; gap: 10px; margin-bottom: 18px; }
+
+    .opt {
+      width: 100%;
+      padding: 13px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.925rem;
+      text-align: left;
+      transition: border-color 0.15s, background 0.15s;
+      font-family: inherit;
+      color: var(--text);
+    }
+    .opt:not([disabled]):hover { border-color: var(--primary); background: #f5f3ff; }
+    .opt[disabled] { cursor: default; }
+    .opt.correct { border-color: var(--success); background: var(--success-bg); }
+    .opt.wrong   { border-color: var(--error);   background: var(--error-bg);   }
+
+    .opt-key {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .opt.correct .opt-key { background: var(--success); border-color: var(--success); color: #fff; }
+    .opt.wrong   .opt-key { background: var(--error);   border-color: var(--error);   color: #fff; }
+
+    .quiz-footer { display: flex; justify-content: flex-end; }
+
+    /* ── RESULTS ── */
+    .results {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 48px 32px 40px;
+      text-align: center;
+    }
+    .results-emoji { font-size: 3.5rem; margin-bottom: 14px; }
+    .results-title { font-size: 1.4rem; font-weight: 800; margin-bottom: 6px; }
+    .results-score { font-size: 3.2rem; font-weight: 900; color: var(--primary); line-height: 1; margin-bottom: 6px; }
+    .results-sub  { color: var(--muted); font-size: 0.9rem; margin-bottom: 32px; }
+    .results-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    /* ── MISC ── */
+    .center { text-align: center; padding: 60px 0; color: var(--muted); }
+
+    @media (max-width: 480px) {
+      .card-word { font-size: 1.75rem; }
+      .results { padding: 36px 20px 32px; }
+      .btn { padding: 9px 14px; font-size: 0.85rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">IT Vocabulary <span id="wordCount"></span></div>
+    <select id="partSelect" onchange="onPartChange(+this.value)"><option>Loading…</option></select>
+    <div class="mode-toggle">
+      <button id="btnFC" class="mode-btn active" onclick="setMode('fc')">Flashcard</button>
+      <button id="btnQZ" class="mode-btn"        onclick="setMode('qz')">Quiz</button>
+    </div>
+  </div>
+</header>
+
+<main id="app"><div class="center">Đang tải dữ liệu…</div></main>
+
+<script>
+/* ──────────────────────────── STATE ──────────────────────────── */
+const S = {
+  parts: [], partNum: 1, words: [],
+  mode: 'fc',
+  // flashcard
+  order: [], idx: 0, flipped: false, shuffled: false,
+  // quiz
+  dir: 'en-vi', qs: [], qi: 0, score: 0, answered: false, sel: -1,
+};
+
+const app = () => document.getElementById('app');
+const el  = id  => document.getElementById(id);
+
+/* ──────────────────────────── BOOT ──────────────────────────── */
+async function boot() {
+  try {
+    const manifest = await fetch('./data/manifest.json').then(r => r.json());
+    S.parts = manifest.parts;
+    const sel = el('partSelect');
+    sel.innerHTML = S.parts.map(p =>
+      `<option value="${p.part}">Part ${p.part} — ${p.count} từ</option>`
+    ).join('');
+    if (S.parts.length) await loadPart(S.parts[0].part);
+  } catch {
+    app().innerHTML = `<div class="center">Không tải được manifest.<br>Chạy <code>python scripts/csv_to_json.py</code> trước.</div>`;
+  }
+}
+
+async function loadPart(num) {
+  S.partNum = num;
+  try {
+    const data = await fetch(`./data/part${num}.json`).then(r => r.json());
+    S.words = data.words;
+    S.order = S.words.map((_, i) => i);
+    S.idx = 0; S.flipped = false; S.shuffled = false;
+    el('wordCount').textContent = '';
+    setMode(S.mode);
+  } catch {
+    app().innerHTML = `<div class="center">Không tải được Part ${num}.</div>`;
+  }
+}
+
+function onPartChange(num) { loadPart(num); }
+
+function setMode(m) {
+  S.mode = m;
+  el('btnFC').classList.toggle('active', m === 'fc');
+  el('btnQZ').classList.toggle('active', m === 'qz');
+  m === 'fc' ? renderFC() : startQZ();
+}
+
+/* ──────────────────────────── FLASHCARD ──────────────────────────── */
+function renderFC() {
+  const w = S.words[S.order[S.idx]];
+  const n = S.order.length;
+  const pct = n ? ((S.idx + 1) / n * 100).toFixed(1) : 0;
+
+  app().innerHTML = `
+    <div class="progress-row">
+      <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+      <div class="progress-label">${S.idx + 1} / ${n}</div>
+    </div>
+
+    <div class="scene" onclick="flip()">
+      <div class="card${S.flipped ? ' flipped' : ''}" id="card" style="min-height:300px">
+
+        <div class="face face-front">
+          <div class="card-word">${esc(w.word)}</div>
+          ${w.ipa ? `<div class="card-ipa">${esc(w.ipa)}</div>` : ''}
+          ${w.partOfSpeech ? `<div class="card-pos">${esc(w.partOfSpeech)}</div>` : ''}
+          <div class="card-hint">nhấn để xem nghĩa ↓</div>
+        </div>
+
+        <div class="face face-back">
+          <div class="back-meaning">${esc(w.meaning)}</div>
+          <div class="back-vn">🇻🇳 ${esc(w.vietnameseMeaning)}</div>
+          ${w.example ? `
+            <div class="back-divider"></div>
+            <div class="back-example">"${esc(w.example)}"</div>
+            ${w.exampleTranslation ? `<div class="back-translation">→ ${esc(w.exampleTranslation)}</div>` : ''}
+          ` : ''}
+        </div>
+      </div>
+    </div>
+
+    <div class="card-controls">
+      <button class="btn btn-outline" onclick="goCard(-1)" ${S.idx===0?'disabled':''}>← Trước</button>
+      <button class="btn-icon ${S.shuffled?'on':''}" onclick="toggleShuffle()" title="Xáo trộn (S)">🔀</button>
+      <button class="btn btn-outline" onclick="goCard(1)"  ${S.idx===n-1?'disabled':''}>Tiếp →</button>
+    </div>
+    <div style="text-align:center;margin-top:10px;font-size:0.75rem;color:var(--muted)">
+      Phím tắt: Space = lật · ← → = chuyển · S = xáo trộn
+    </div>
+  `;
+}
+
+function flip() {
+  S.flipped = !S.flipped;
+  const c = el('card');
+  if (c) c.classList.toggle('flipped', S.flipped);
+}
+
+function goCard(d) {
+  const next = S.idx + d;
+  if (next < 0 || next >= S.order.length) return;
+  S.idx = next; S.flipped = false;
+  renderFC();
+}
+
+function toggleShuffle() {
+  S.shuffled = !S.shuffled;
+  S.order = S.shuffled
+    ? [...S.order].sort(() => Math.random() - 0.5)
+    : S.words.map((_, i) => i);
+  S.idx = 0; S.flipped = false;
+  renderFC();
+}
+
+/* ──────────────────────────── QUIZ ──────────────────────────── */
+function startQZ() {
+  S.qs = buildQs(S.words, S.dir);
+  S.qi = 0; S.score = 0; S.answered = false; S.sel = -1;
+  renderQZ();
+}
+
+function buildQs(words, dir) {
+  return [...words].sort(() => Math.random() - 0.5).map(w => {
+    const pool = words.filter(x => x.word !== w.word).sort(() => Math.random() - 0.5);
+    const choices = [w, ...pool.slice(0, 3)].sort(() => Math.random() - 0.5);
+    return { w, choices, ci: choices.indexOf(w) };
+  });
+}
+
+function renderQZ() {
+  if (S.qi >= S.qs.length) { renderResults(); return; }
+
+  const q = S.qs[S.qi];
+  const total = S.qs.length;
+  const pct = (S.qi / total * 100).toFixed(1);
+  const isEnVi = S.dir === 'en-vi';
+
+  const qHtml = isEnVi
+    ? `<span class="q-word">${esc(q.w.word)}</span>${q.w.ipa ? ` <span class="q-ipa">${esc(q.w.ipa)}</span>` : ''} có nghĩa là gì?`
+    : `"${esc(q.w.vietnameseMeaning)}" trong tiếng Anh là từ gì?`;
+
+  const keys = ['A','B','C','D'];
+  const opts = q.choices.map((c, i) => {
+    let cls = 'opt';
+    let icon = '';
+    if (S.answered) {
+      if (i === q.ci)              { cls += ' correct'; icon = ' ✓'; }
+      else if (i === S.sel)        { cls += ' wrong';   icon = ' ✗'; }
+    }
+    const txt = isEnVi ? c.vietnameseMeaning : c.word;
+    return `<button class="${cls}" onclick="pick(${i})" ${S.answered?'disabled':''}>
+      <span class="opt-key">${keys[i]}</span>
+      <span>${esc(txt)}${icon}</span>
+    </button>`;
+  }).join('');
+
+  app().innerHTML = `
+    <div class="quiz-header">
+      <span class="score-pill">Điểm: ${S.score} / ${S.qi}</span>
+      <div class="progress-track" style="flex:1"><div class="progress-fill" style="width:${pct}%"></div></div>
+      <div class="progress-label">${S.qi} / ${total}</div>
+    </div>
+
+    <div class="dir-row">
+      <button class="dir-btn ${S.dir==='en-vi'?'active':''}" onclick="setDir('en-vi')">EN → VI</button>
+      <button class="dir-btn ${S.dir==='vi-en'?'active':''}" onclick="setDir('vi-en')">VI → EN</button>
+    </div>
+
+    <div class="quiz-q">${qHtml}</div>
+    <div class="options">${opts}</div>
+
+    ${S.answered ? `<div class="quiz-footer">
+      <button class="btn btn-primary" onclick="nextQ()">
+        ${S.qi + 1 >= total ? 'Xem kết quả →' : 'Tiếp theo →'}
+      </button>
+    </div>` : ''}
+    <div style="font-size:0.75rem;color:var(--muted);margin-top:10px;text-align:right">
+      Phím tắt: A B C D / 1 2 3 4 · Enter = tiếp
+    </div>
+  `;
+}
+
+function pick(i) {
+  if (S.answered) return;
+  S.answered = true; S.sel = i;
+  if (i === S.qs[S.qi].ci) S.score++;
+  renderQZ();
+}
+
+function nextQ() {
+  S.qi++; S.answered = false; S.sel = -1;
+  renderQZ();
+}
+
+function setDir(d) { S.dir = d; startQZ(); }
+
+function renderResults() {
+  const total = S.qs.length;
+  const pct   = Math.round(S.score / total * 100);
+  const emoji = pct >= 80 ? '🎉' : pct >= 60 ? '👍' : pct >= 40 ? '😊' : '💪';
+  const msg   = pct >= 80 ? 'Xuất sắc!' : pct >= 60 ? 'Tốt lắm!' : pct >= 40 ? 'Cố gắng lên!' : 'Hãy luyện thêm!';
+
+  app().innerHTML = `
+    <div class="results">
+      <div class="results-emoji">${emoji}</div>
+      <div class="results-title">${msg}</div>
+      <div class="results-score">${S.score} / ${total}</div>
+      <div class="results-sub">${pct}% câu đúng · Part ${S.partNum}</div>
+      <div class="results-btns">
+        <button class="btn btn-outline"  onclick="startQZ()">Làm lại Quiz</button>
+        <button class="btn btn-primary"  onclick="setMode('fc')">Ôn Flashcard</button>
+      </div>
+    </div>
+  `;
+}
+
+/* ──────────────────────────── KEYBOARD ──────────────────────────── */
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'SELECT') return;
+  if (S.mode === 'fc') {
+    if (['Space','ArrowUp','ArrowDown'].includes(e.code)) { e.preventDefault(); flip(); }
+    else if (e.code === 'ArrowLeft')  { e.preventDefault(); goCard(-1); }
+    else if (e.code === 'ArrowRight') { e.preventDefault(); goCard(1); }
+    else if (e.key.toLowerCase() === 's') toggleShuffle();
+  } else {
+    if (!S.answered) {
+      const map = {a:0,b:1,c:2,d:3,'1':0,'2':1,'3':2,'4':3};
+      const i = map[e.key.toLowerCase()];
+      if (i !== undefined) pick(i);
+    } else if (['Enter','ArrowRight'].includes(e.code)) {
+      nextQ();
+    }
+  }
+});
+
+/* ──────────────────────────── UTIL ──────────────────────────── */
+function esc(s) {
+  return String(s ?? '')
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;');
+}
+
+boot();
+</script>
+</body>
+</html>
